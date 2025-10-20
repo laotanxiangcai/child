@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童社交焦虑测评</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .question:hover {
+            background: #e9ecef;
+        }
+        
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        .option input {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .result h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .score-info {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .interpretation {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .interpretation h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .suggestion {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .suggestion h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .suggestion ul {
+            padding-left: 20px;
+        }
+        
+        .suggestion li {
+            margin-bottom: 8px;
+        }
+        
+        .restart-btn {
+            background: #2ecc71;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            background: #27ae60;
+        }
+        
+        @media (max-width: 600px) {
+            .options {
+                flex-direction: column;
+            }
+            
+            .option {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>儿童社交焦虑测评</h1>
+        <div class="description">
+            请根据孩子的实际情况，选择每句话的适用程度
+        </div>
+        
+        <form id="anxiety-form">
+            <div class="question" id="q1">
+                <div class="question-text">1. 我害怕在别的孩子面前做没以前做过的事情</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question" id="q2">
+                <div class="question-text">2. 我担心被人取笑</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question" id="q3">
+                <div class="question-text">3. 我周围都是我不认识的小朋友时，我觉得害羞</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question" id="q4">
+                <div class="question-text">4. 我和小伙伴一起时很少说话</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q4" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question" id="q5">
+                <div class="question-text">5. 我担心其他孩子会怎么看待我</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q5" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question" id="q6">
+                <div class="question-text">6. 我觉得小朋友们取笑我</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q6" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question" id="q7">
+                <div class="question-text">7. 我和陌生的小朋友说话时会感到紧张</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q7" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question" id="q8">
+                <div class="question-text">8. 我担心其他孩子会怎么说我</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q8" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question" id="q9">
+                <div class="question-text">9. 我只和我很熟悉的小朋友说话</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q9" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="question" id="q10">
+                <div class="question-text">10. 我担心别的小朋友会不喜欢我</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q10" value="0"> A. 从不是这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="1"> B. 有时这样
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="2"> C. 一直这样
+                    </label>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button type="button" id="submit-btn">提交测评</button>
+            </div>
+        </form>
+        
+        <div class="result" id="result">
+            <h2>测评结果</h2>
+            <div class="score-info" id="score-info"></div>
+            <div class="interpretation" id="interpretation"></div>
+            <div class="suggestion" id="suggestion"></div>
+            <div class="btn-container">
+                <button type="button" class="restart-btn" id="restart-btn">重新测评</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            // 检查是否所有问题都已回答
+            let allAnswered = true;
+            for (let i = 1; i <= 10; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                if (!selectedOption) {
+                    allAnswered = false;
+                    document.getElementById(`q${i}`).style.backgroundColor = '#ffe6e6';
+                } else {
+                    document.getElementById(`q${i}`).style.backgroundColor = '';
+                }
+            }
+            
+            if (!allAnswered) {
+                alert('请回答所有问题后再提交！');
+                return;
+            }
+            
+            // 计算总分
+            let totalScore = 0;
+            for (let i = 1; i <= 10; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                totalScore += parseInt(selectedOption.value);
+            }
+            
+            // 显示结果
+            document.getElementById('score-info').innerHTML = `<p>您的总得分：<strong>${totalScore}</strong> 分（满分20分）</p>`;
+            
+            let interpretation = '';
+            let suggestion = '';
+            
+            if (totalScore <= 5) {
+                interpretation = '<p>您的孩子社交焦虑程度较低，在社交场合中表现较为自然放松。</p>';
+                suggestion = `
+                    <p>继续保持良好的社交习惯：</p>
+                    <ul>
+                        <li>鼓励孩子参与集体活动，保持社交活跃度</li>
+                        <li>帮助孩子建立更多友谊，扩大社交圈</li>
+                        <li>教导孩子社交技巧，进一步提升社交能力</li>
+                    </ul>
+                `;
+            } else if (totalScore <= 10) {
+                interpretation = '<p>您的孩子存在一定程度的社交焦虑，在某些社交场合可能会感到不适或紧张。</p>';
+                suggestion = `
+                    <p>建议采取以下措施帮助孩子：</p>
+                    <ul>
+                        <li>多创造轻松愉快的社交环境，减少孩子的压力</li>
+                        <li>鼓励孩子表达自己的感受和想法</li>
+                        <li>逐步引导孩子参与社交活动，从熟悉的环境开始</li>
+                        <li>肯定孩子的社交尝试，增强自信心</li>
+                    </ul>
+                `;
+            } else if (totalScore <= 15) {
+                interpretation = '<p>您的孩子社交焦虑程度较高，在社交场合中可能经常感到紧张、不安。</p>';
+                suggestion = `
+                    <p>建议采取以下措施帮助孩子：</p>
+                    <ul>
+                        <li>关注孩子的情绪变化，及时沟通疏导</li>
+                        <li>避免强迫孩子参与社交活动，尊重孩子的节奏</li>
+                        <li>通过角色扮演等方式帮助孩子练习社交技巧</li>
+                        <li>寻求专业心理咨询师的帮助，制定个性化干预方案</li>
+                    </ul>
+                `;
+            } else {
+                interpretation = '<p>您的孩子社交焦虑程度很高，可能严重影响其日常生活和社交功能。</p>';
+                suggestion = `
+                    <p>建议尽快寻求专业帮助：</p>
+                    <ul>
+                        <li>咨询儿童心理专家，进行专业评估</li>
+                        <li>考虑接受系统的心理治疗或行为干预</li>
+                        <li>与学校老师沟通，共同制定支持计划</li>
+                        <li>在家中创造安全、接纳的环境，减轻孩子的压力</li>
+                    </ul>
+                `;
+            }
+            
+            document.getElementById('interpretation').innerHTML = '<h3>结果解读</h3>' + interpretation;
+            document.getElementById('suggestion').innerHTML = '<h3>建议</h3>' + suggestion;
+            
+            // 显示结果区域
+            document.getElementById('result').style.display = 'block';
+            
+            // 滚动到结果区域
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('restart-btn').addEventListener('click', function() {
+            // 重置表单
+            document.getElementById('anxiety-form').reset();
+            
+            // 隐藏结果区域
+            document.getElementById('result').style.display = 'none';
+            
+            // 重置问题背景色
+            for (let i = 1; i <= 10; i++) {
+                document.getElementById(`q${i}`).style.backgroundColor = '';
+            }
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
